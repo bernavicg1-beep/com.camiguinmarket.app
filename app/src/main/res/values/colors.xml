@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#073B70</color>
+    <color name="ocean">#087DBB</color>
+    <color name="sky">#43BDE0</color>
+    <color name="sand">#FFFFFF</color>
+    <color name="sunset">#FF9C35</color>
+    <color name="leaf">#1E8E5A</color>
+</resources>

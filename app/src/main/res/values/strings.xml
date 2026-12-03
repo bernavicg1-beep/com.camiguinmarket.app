@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Camiguin Market</string>
+    <string name="tagline">Shop Local. Support Camiguin.</string>
+    <string name="notification_channel_orders">Orders</string>
+    <string name="notification_channel_chat">Messages</string>
+</resources>

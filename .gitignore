@@ -1,32 +1,32 @@
-# General-purpose gitignore for Freebuff projects
-# Secrets and credentials
-*.pem
-*.key
-.env*
-credentials.json
+# Secrets — never commit
+.env
+.env.*
+local.properties
+*.jks
+*.keystore
+keystore.properties
+service-account.json
 
-# OS generated files
+# Android / Gradle
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.iml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Editor/IDE folders
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Logs and temp
+# Logs
+*.log
 logs/
-tmp/
-cache/
-
-# Dependency folders
-node_modules/
-vendor/
-venv/
-
-# Build output
-dist/
-.next/
-target/
-__pycache__/
