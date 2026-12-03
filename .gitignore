@@ -1,68 +1,32 @@
-# Secrets and local environment
-.env
-.env.*
-!.env.example
+# General-purpose gitignore for Freebuff projects
+# Secrets and credentials
 *.pem
 *.key
-secrets.json
+.env*
 credentials.json
 
-# Operating system files
+# OS generated files
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
 Thumbs.db
-ehthumbs.db
-desktop.ini
 
-# Editors and IDEs
-.idea/
+# Editor/IDE folders
 .vscode/
+.idea/
 *.swp
 *.swo
-*~
-.project
-.classpath
-.settings/
 
-# Logs and temporary files
-*.log
+# Logs and temp
 logs/
 tmp/
-temp/
-*.tmp
-*.bak
-*.orig
+cache/
 
-# Dependencies
+# Dependency folders
 node_modules/
 vendor/
-jspm_packages/
-.pnp
-.pnp.js
-
-# Build output and caches
-dist/
-build/
-out/
-target/
-coverage/
-.cache/
-.parcel-cache/
-.next/
-.nuxt/
-.svelte-kit/
-__pycache__/
-*.py[cod]
-.venv/
 venv/
-ENV/
 
-# Test and tooling artifacts
-coverage.xml
-*.coverage
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+# Build output
+dist/
+.next/
+target/
+__pycache__/
