@@ -38,5 +38,4 @@ Work on a branch, keep commits focused, and open a pull request against `main`.
 
 ## License
 
-No license has been added yet. Add a `LICENSE` file to state the terms under
-which this project may be used.
+Released under the [MIT License](LICENSE).
