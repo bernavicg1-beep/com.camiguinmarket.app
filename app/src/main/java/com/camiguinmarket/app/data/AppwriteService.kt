@@ -13,6 +13,7 @@ import io.appwrite.services.Storage
 import io.appwrite.services.TablesDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
@@ -592,30 +593,42 @@ class AppwriteService(context: Context) {
         )
     }
 
-    private suspend fun executeFunction(id: String, body: String): String {
+    private suspend fun executeFunction(id: String, body: String): String = withTimeout(20000L) {
         val execution = functions.createExecution(functionId = id, body = body)
-        return execution.responseBody.orEmpty().ifBlank { "{}" }
+        execution.responseBody.orEmpty().ifBlank { "{}" }
     }
 
-    suspend fun routeDirections(fromLat: Double, fromLng: Double, toLat: Double, toLng: Double, profile: String = "driving-car"): RouteResult? = runCatching {
-        val body = JSONObject().put("from").apply { put("lat", fromLat).put("lng", fromLng) }.put("to").apply { put("lat", toLat).put("lng", toLng) }.put("profile", profile).toString()
-        val raw = executeFunction("route-directions", body)
+    suspend fun routeDirections(fromLat: Double, fromLng: Double, toLat: Double, toLng: Double, profile: String = "driving-car"): RouteResult? = withTimeout(20000L) {
+        val fromObj = JSONObject().put("lat", fromLat).put("lng", fromLng)
+        val toObj = JSONObject().put("lat", toLat).put("lng", toLng)
+        val body = JSONObject()
+        body.put("from", fromObj)
+        body.put("to", toObj)
+        body.put("profile", profile)
+        val raw = executeFunction("route-directions", body.toString())
         try {
             val obj = JSONObject(raw)
             if (obj.getBoolean("ok")) {
-                val route = obj.getJSONObject("route")
-                val points = route.getJSONArray("points")
+                val points = obj.getJSONArray("points")
                 val latlngs = mutableListOf<Pair<Double, Double>>()
                 for (i in 0 until points.length()) {
                     val p = points.getJSONObject(i)
                     latlngs.add(Pair(p.getDouble("lat"), p.getDouble("lng")))
                 }
-                return RouteResult(
+                val steps = mutableListOf<String>()
+                val stepsArray = obj.optJSONArray("steps")
+                if (stepsArray != null) {
+                    for (i in 0 until stepsArray.length()) {
+                        val step = stepsArray.optString(i)
+                        if (step.isNotBlank()) steps.add(step)
+                    }
+                }
+                return@withTimeout RouteResult(
                     ok = true,
-                    distanceMeters = obj.getInt("distanceMeters"),
-                    durationSeconds = obj.getInt("durationSeconds"),
+                    distanceMeters = obj.optInt("distanceMeters", 0),
+                    durationSeconds = obj.optInt("durationSeconds", 0),
                     points = latlngs,
-                    steps = emptyList<String>()
+                    steps = steps
                 )
             }
         } catch (e: Exception) {
